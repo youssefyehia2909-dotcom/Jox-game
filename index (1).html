@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b0b3b">
+<title>Turbo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <canvas id="game"></canvas>
+
+  <section id="menu" class="screen active">
+    <div class="topbar"><span class="pill">🪙 <b class="coins">0</b></span><span class="pill">🏆 <b id="best">0</b></span></div>
+    <h1 class="logo"><span dir="ltr">Turbo</span></h1>
+    <canvas id="preview" width="220" height="280"></canvas>
+    <p id="carName" class="car-name"></p>
+    <div class="row">
+      <button class="btn start" id="startBtn">▶ ابدأ</button>
+      <button class="btn shop" id="shopBtn">🛒 المتجر</button>
+    </div>
+    <button class="btn settings" id="settingsBtn">⚙️ الإعدادات</button>
+    <footer>Powered by : <b>JoX</b></footer>
+  </section>
+
+  <section id="store" class="screen panel">
+    <div class="topbar"><button class="icon back">✖</button><h2>متجر العربيات</h2><span class="pill">🪙 <b class="coins">0</b></span></div>
+    <div id="cars" class="grid"></div>
+  </section>
+
+  <section id="settings" class="screen panel">
+    <div class="topbar"><button class="icon back">✖</button><h2>الإعدادات</h2><span></span></div>
+    <label class="opt">🔊 المؤثرات<input type="checkbox" data-set="sfx"></label>
+    <label class="opt">🎵 الموسيقى<input type="checkbox" data-set="music"></label>
+    <label class="opt">🔉 مستوى الصوت<input type="range" min="0" max="100" data-set="volume"></label>
+    <label class="opt">🎮 طريقة الحركة<select data-set="move"><option value="lane">حارة بحارة</option><option value="hold">ضغط مستمر</option></select></label>
+    <label class="opt">↔️ سرعة الحركة<input type="range" min="1" max="10" data-set="steer"></label>
+    <label class="opt">🔥 الصعوبة<select data-set="level"><option value="easy">سهل</option><option value="normal">متوسط</option><option value="hard">صعب</option></select></label>
+    <label class="opt">📳 الاهتزاز<input type="checkbox" data-set="vibrate"></label>
+    <footer>Powered by : <b>JoX</b></footer>
+  </section>
+
+  <section id="hud" class="screen">
+    <div class="topbar">
+      <button class="icon" id="pauseBtn">⏸</button>
+      <span class="pill">📏 <b id="score">0</b></span>
+      <span class="pill">🪙 <b class="coins">0</b></span>
+    </div>
+    <div class="arrows">
+      <button class="arrow" id="leftBtn" aria-label="شمال">◀</button>
+      <button class="arrow" id="rightBtn" aria-label="يمين">▶</button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen modal">
+    <div class="box"><h2>⏸ استراحة</h2>
+      <button class="btn start" id="resumeBtn">▶ كمل</button>
+      <button class="btn shop homeBtn">🏠 القائمة</button>
+    </div>
+  </section>
+
+  <section id="over" class="screen modal">
+    <div class="box"><h2>💥 خبطت!</h2>
+      <p>المسافة: <b id="finalScore">0</b> متر</p>
+      <p>الكوينات اللي جمعتها: <b id="earned">0</b> 🪙</p>
+      <p id="record" class="record"></p>
+      <button class="btn start" id="againBtn">🔁 العب تاني</button>
+      <button class="btn shop homeBtn">🏠 القائمة</button>
+    </div>
+  </section>
+</main>
+<script src="cars.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
